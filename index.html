@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Tối ưu viewport cho iOS & Android: hỗ trợ Dynamic Island / tai thỏ và chặn phóng to ngoài ý muốn -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="WardRounds — Ứng dụng điểm bệnh tại giường nội trú cho bác sĩ: sơ đồ phòng 6 giường, cờ ưu tiên, checklist, bàn giao trực SBAR & đồng bộ Google Drive." />
+
+  <!-- PWA & Home Screen Icon (iOS Safari + Android Chrome) -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="WardRounds" />
+  <meta name="application-name" content="WardRounds" />
+  <meta id="theme-color-meta" name="theme-color" content="#ffffff" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <title>WardRounds — Điểm bệnh tại giường</title>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-dvh flex flex-col transition-colors duration-200 overflow-x-clip">
+  <!-- Main App Container -->
+  <div id="app" class="flex-1 w-full max-w-5xl mx-auto flex flex-col min-h-dvh"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-24 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
+
+  <!-- Modal Container (Bottom Sheet trên điện thoại, căn giữa trên desktop) -->
+  <div id="modal-root" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-slate-900/55 backdrop-blur-xs p-0 sm:p-4 overflow-hidden"></div>
+</body>
+</html>

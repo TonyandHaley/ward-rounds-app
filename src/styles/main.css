@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
+  button,
+  a,
+  label,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 640px) {
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  button:active {
+    transform: scale(0.975);
+  }
+}
+
+/* Ẩn thanh cuộn xấu trên dải thẻ cuộn ngang của điện thoại */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area cho iPhone (Notch / Dynamic Island & Home Indicator) */
+.ios-safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+.ios-safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.ios-main-pb {
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+}
+
+/* Chiều cao tối đa chuẩn cho Bottom Sheet khi bàn phím điện thoại bật lên */
+.mobile-sheet-dialog {
+  max-height: 92dvh;
+}
+
+/* Hiệu ứng kính mờ chuẩn iOS */
+.ios-glass {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Chế độ Trực đêm (Clinical Night Shift Dark Mode) */
+html.dark body {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+html.dark .ios-glass {
+  background-color: rgba(15, 23, 42, 0.9);
+  border-color: rgba(51, 65, 85, 0.75);
+}
+html.dark .bg-white,
+html.dark .bg-white\/90,
+html.dark .bg-white\/80 {
+  background-color: #111c33 !important;
+}
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/50,
+html.dark .bg-slate-50\/30 {
+  background-color: #0f172a !important;
+}
+html.dark .bg-slate-100,
+html.dark .bg-slate-100\/60 {
+  background-color: #1e293b !important;
+}
+html.dark .bg-slate-200\/80 {
+  background-color: #1e293b !important;
+}
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/70,
+html.dark .border-slate-100,
+html.dark .border-slate-300 {
+  border-color: #263449 !important;
+}
+html.dark .text-slate-900 {
+  color: #f8fafc !important;
+}
+html.dark .text-slate-800 {
+  color: #e2e8f0 !important;
+}
+html.dark .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+html.dark .text-slate-600 {
+  color: #94a3b8 !important;
+}
+html.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+html.dark .bg-teal-50,
+html.dark .bg-teal-50\/80,
+html.dark .bg-teal-50\/70,
+html.dark .bg-teal-50\/60,
+html.dark .bg-teal-50\/50,
+html.dark .bg-teal-50\/30 {
+  background-color: rgba(13, 148, 136, 0.16) !important;
+}
+html.dark .text-teal-700,
+html.dark .text-teal-800,
+html.dark .text-teal-900 {
+  color: #5eead4 !important;
+}
+html.dark .border-teal-200,
+html.dark .border-teal-200\/70,
+html.dark .border-teal-200\/80,
+html.dark .border-teal-300 {
+  border-color: rgba(45, 212, 191, 0.35) !important;
+}
+html.dark .bg-sky-50,
+html.dark .bg-sky-50\/80,
+html.dark .bg-sky-50\/70,
+html.dark .bg-sky-50\/60,
+html.dark .bg-sky-100 {
+  background-color: rgba(14, 165, 233, 0.16) !important;
+}
+html.dark .text-sky-700,
+html.dark .text-sky-800,
+html.dark .text-sky-900 {
+  color: #7dd3fc !important;
+}
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/80,
+html.dark .bg-amber-50\/70,
+html.dark .bg-amber-50\/60,
+html.dark .bg-amber-50\/30 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+html.dark .text-amber-700,
+html.dark .text-amber-800,
+html.dark .text-amber-900 {
+  color: #fcd34d !important;
+}
+html.dark .border-amber-200,
+html.dark .border-amber-200\/70,
+html.dark .border-amber-200\/80,
+html.dark .border-amber-300 {
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/80,
+html.dark .bg-rose-50\/70,
+html.dark .bg-rose-50\/60,
+html.dark .bg-rose-50\/30 {
+  background-color: rgba(244, 63, 94, 0.16) !important;
+}
+html.dark .text-rose-700,
+html.dark .text-rose-900 {
+  color: #fda4af !important;
+}
+html.dark .border-rose-200,
+html.dark .border-rose-200\/70,
+html.dark .border-rose-300 {
+  border-color: rgba(251, 113, 133, 0.4) !important;
+}
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/80,
+html.dark .bg-emerald-50\/70,
+html.dark .bg-emerald-50\/50 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+}
+html.dark .text-emerald-700,
+html.dark .text-emerald-800,
+html.dark .text-emerald-900 {
+  color: #6ee7b7 !important;
+}
+html.dark .border-emerald-200,
+html.dark .border-emerald-200\/80,
+html.dark .border-emerald-300 {
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+/* Hiệu ứng Bottom Sheet chuẩn iOS */
+@keyframes iosSheetUp {
+  from { transform: translateY(32px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.ios-sheet-anim {
+  animation: iosSheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scrollbar tinh tế cho desktop */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+/* Hiệu ứng thu âm giọng nói */
+@keyframes pulseRing {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+.voice-recording {
+  animation: pulseRing 1.3s infinite;
+}
+
+/* Apple iOS Squircle icon frame */
+.ios-squircle {
+  border-radius: 22.5%;
+}
